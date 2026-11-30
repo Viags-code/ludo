@@ -2,6 +2,11 @@
 # renvoient vers index.html, sauf les fichiers qui existent vraiment (photos, api, etc.).
 Options -Indexes
 RewriteEngine On
+
+# Toujours en https : un visiteur qui tape http:// est renvoyé vers https://
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteBase /
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
