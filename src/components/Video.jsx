@@ -3,8 +3,8 @@ import { useEffect, useRef } from 'react';
 // Vidéo de présentation, hébergée avec le site (public/video/atelier.mp4).
 // Pour la changer : remplacer ce fichier (MP4 en H.264, idéalement moins de 10 Mo)
 // et l'image d'aperçu atelier.jpg.
-const VIDEO = '/video/atelier.mp4';
-const APERCU = '/video/atelier.jpg';
+const VIDEO = `${import.meta.env.BASE_URL}video/atelier.mp4`;
+const APERCU = `${import.meta.env.BASE_URL}video/atelier.jpg`;
 
 // Fenêtre qui affiche la vidéo au-dessus du site. Ouverte depuis le menu.
 export default function FenetreVideo({ ouverte, onFermer }) {

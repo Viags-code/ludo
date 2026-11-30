@@ -7,7 +7,8 @@ declare(strict_types=1);
 
 const DOSSIER_DONNEES = __DIR__ . '/donnees';
 const DOSSIER_PHOTOS = __DIR__ . '/../uploads';
-const URL_PHOTOS = '/uploads';
+// « /uploads » à la racine d'un domaine, « /ludo/uploads » si le site est dans /ludo.
+define('URL_PHOTOS', rtrim(str_replace('\\', '/', dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/api/index.php'))), '/') . '/uploads');
 const TAILLE_MAX_PHOTO = 15 * 1024 * 1024;
 const TAILLE_MAX_VIDEO = 200 * 1024 * 1024;
 const FORMATS_VIDEO = ['video/mp4' => 'mp4', 'video/quicktime' => 'mov', 'video/webm' => 'webm'];

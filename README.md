@@ -42,6 +42,7 @@ Les réalisations ajoutées en local vont dans `public/api/donnees/` et `public/
 2. **HTTPS** : dans cPanel, « Lets Encrypt™ SSL » (ou AutoSSL), activer le certificat pour le domaine.
 3. **Adresse d'envoi** : dans cPanel, « Comptes de messagerie », créer par exemple `site@votre-domaine.fr`. Le formulaire de contact enverra les messages depuis cette adresse.
 4. **Construire le site** sur l'ordinateur : `npm install` puis `npm run build`. Le résultat est le dossier `dist/`.
+   - Site installé dans un sous-dossier d'un autre site (par exemple `vianneybutin.fr/ludo`) : `npm run build:ludo` à la place, puis envoyer le contenu de `dist/` dans `public_html/ludo/`. Pour un autre nom de dossier : `npx vite build --base=/nom-du-dossier/`.
 5. **Vidéos** : pour que Ludo puisse ajouter des vidéos à ses réalisations, dans cPanel › « Sélecteur de version PHP » › Options, mettre `upload_max_filesize` à `256M`, `post_max_size` à `256M` et `max_execution_time` à `300`.
 6. **Envoyer** tout le *contenu* de `dist/` dans `public_html/` (ou le dossier du domaine), avec le Gestionnaire de fichiers de cPanel ou en FTP (FileZilla). Les fichiers `.htaccess` sont cachés par défaut : penser à afficher les fichiers cachés pour vérifier qu'ils sont bien partis.
 7. **Réglages** : dans `public_html/api/`, copier `config.exemple.php` sous le nom `config.php`, puis l'ouvrir et remplir :

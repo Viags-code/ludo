@@ -12,7 +12,7 @@ export default function EnTete() {
     <header className="bandeau">
       <div className="conteneur bandeau-contenu">
         <Link className="marque" to="/">
-          <img className="logo" src="/logo.svg" alt="" width="40" height="40" />
+          <img className="logo" src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width="40" height="40" />
           <span className="marque-texte">
             <span className="nom">{site?.nom || 'Ludo Bois Planche'}</span>
             {sousTitre && <span className="sous-titre">{sousTitre}</span>}

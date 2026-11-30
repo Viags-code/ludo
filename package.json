@@ -7,6 +7,7 @@
     "dev": "vite",
     "api": "php -d upload_max_filesize=256M -d post_max_size=256M -d max_execution_time=300 -d display_errors=stderr -S localhost:8000 -t public",
     "build": "vite build",
+    "build:ludo": "vite build --base=/ludo/",
     "preview": "vite preview"
   },
   "dependencies": {
